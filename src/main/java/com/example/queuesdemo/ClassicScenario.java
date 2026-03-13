@@ -18,7 +18,7 @@ public class ClassicScenario {
         DemoConfig cfg = DemoConfig.load(args);
 
         String groupId = "classic-group";
-        int numConsumers = 2;
+        int numConsumers = cfg.numConsumers;
 
         AtomicLong firstTs = new AtomicLong(0L);
         AtomicLong lastTs  = new AtomicLong(0L);

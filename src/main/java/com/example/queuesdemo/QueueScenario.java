@@ -22,7 +22,7 @@ public class QueueScenario {
         DemoConfig cfg = DemoConfig.load(args);
 
         String shareGroup = "queue-share-group";
-        int numConsumers = 8;
+        int numConsumers = cfg.numSharedConsumers;
 
         AtomicLong firstTs = new AtomicLong(0L);
         AtomicLong lastTs  = new AtomicLong(0L);

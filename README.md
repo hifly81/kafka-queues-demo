@@ -62,7 +62,15 @@ target/queues-demo-1.0.0.jar
 
 ## 4. What the Demo Does
 
-### 4.1 Producer: nrecords, START/END markers
+File **_demo.properties_** contains the various kafka properties; in addition you have to specify:
+- bootstrap.servers
+- num.records: → number of messages to be sent
+- topic: → topic to send and read messages
+- num.consumers: → number of consumer instances to run
+- num.sharedConsumers: → number of shared consumer instances to run
+
+
+### 4.1 Producer: n records, START/END markers
 
 `DemoProducer` sends **n** messages (configurable, default 10000) to `queues-demo-topic` with:
 
@@ -83,9 +91,9 @@ This creates a clean, bounded dataset you can replay as needed.
 
 ---
 
-### 4.2 ClassicScenario: 2 classic consumers, 1 group
+### 4.2 ClassicScenario: n classic consumers, 1 group
 
-`ClassicScenario` starts **two standard `KafkaConsumer` instances** in the same consumer group (`classic-group`).
+`ClassicScenario` starts **n (default 2) standard `KafkaConsumer` instances** in the same consumer group (`classic-group`).
 
 Each consumer:
 
@@ -118,9 +126,9 @@ This simulates a typical **partition‑bound** consumer group with 2 members and
 
 ---
 
-### 4.3 QueueScenario: 8 KafkaShareConsumers, 1 share group
+### 4.3 QueueScenario: KafkaShareConsumers, 1 share group
 
-`QueueScenario` starts **eight `KafkaShareConsumer` instances** in the same **share group** (`queue-share-group`).
+`QueueScenario` starts **n (default 8) `KafkaShareConsumer` instances** in the same **share group** (`queue-share-group`).
 
 Each share consumer:
 

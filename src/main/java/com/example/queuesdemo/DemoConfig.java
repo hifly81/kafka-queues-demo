@@ -11,10 +11,14 @@ public final class DemoConfig {
     private static final String DEFAULT_BOOTSTRAP = "localhost:9092";
     private static final String DEFAULT_TOPIC = "queues-demo-topic";
     private static final long   DEFAULT_NUM_RECORDS = 10000L;
+    private static final int   DEFAULT_NUM_CONSUMERS = 2;
+    private static final int   DEFAULT_NUM_SHARED_CONSUMERS = 8;
 
     private static final String KEY_BOOTSTRAP  = "bootstrap.servers";
     private static final String KEY_TOPIC      = "topic";
     private static final String KEY_NUM_RECORDS = "num.records";
+    private static final String KEY_NUM_CONSUMERS = "num.consumers";
+    private static final String KEY_NUM_SHARED_CONSUMERS = "num.sharedConsumers";
 
     public static final String HEADER_TYPE = "demo-type";
     public static final String TYPE_DATA   = "DATA";
@@ -22,11 +26,15 @@ public final class DemoConfig {
     public final String bootstrap;
     public final String topic;
     public final long numRecords;
+    public final int numConsumers;
+    public final int numSharedConsumers;
 
-    private DemoConfig(String bootstrap, String topic, long numRecords) {
+    private DemoConfig(String bootstrap, String topic, long numRecords, int numConsumers, int numSharedConsumers) {
         this.bootstrap = bootstrap;
         this.topic = topic;
         this.numRecords = numRecords;
+        this.numConsumers = numConsumers;
+        this.numSharedConsumers = numSharedConsumers;
     }
 
     public static DemoConfig load(String[] args) {
@@ -59,9 +67,31 @@ public final class DemoConfig {
             }
         }
 
+        int numConsumers = DEFAULT_NUM_CONSUMERS;
+        String numConsumersStr = p.getProperty(KEY_NUM_CONSUMERS);
+        if (numConsumersStr != null) {
+            try {
+                numConsumers = Integer.parseInt(numConsumersStr);
+            } catch (NumberFormatException e) {
+                System.err.println("Invalid num.consumers='" + numStr +
+                        "', using default " + DEFAULT_NUM_CONSUMERS);
+            }
+        }
+
+        int numSharedConsumers = DEFAULT_NUM_SHARED_CONSUMERS;
+        String numSharedConsumersStr = p.getProperty(KEY_NUM_SHARED_CONSUMERS);
+        if (numSharedConsumersStr != null) {
+            try {
+                numSharedConsumers = Integer.parseInt(numSharedConsumersStr);
+            } catch (NumberFormatException e) {
+                System.err.println("Invalid num.sharedConsumers='" + numStr +
+                        "', using default " + DEFAULT_NUM_SHARED_CONSUMERS);
+            }
+        }
+
         properties = p;
 
-        return new DemoConfig(bootstrap, topic, numRecords);
+        return new DemoConfig(bootstrap, topic, numRecords, numConsumers, numSharedConsumers);
     }
 
     public static Properties getProperties() {
