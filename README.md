@@ -104,7 +104,7 @@ A shared `AtomicLong` pair (`firstTs`, `lastTs`) tracks:
 When both timestamps are set, the scenario stops and writes `classic-summary.log`:
 
 ```text
-Classic scenario: start=&lt;epoch_ms&gt; end=&lt;epoch_ms&gt; durationMs=&lt;diff&gt;
+Classic scenario: start=epoch_ms; end=epoch_ms; durationMs=diff;
 ```
 
 Run:
@@ -134,7 +134,7 @@ Each share consumer:
 Again, a shared `firstTs` / `lastTs` pair is used to compute:
 
 ```text
-Queue scenario: start=&lt;epoch_ms&gt; end=&lt;epoch_ms&gt; durationMs=&lt;diff&gt;
+Queue scenario: start=epoch_ms; end=&lt;epoch_ms; durationMs=diff;
 ```
 
 Run:
