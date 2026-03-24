@@ -8,7 +8,7 @@ It produces **100,000 records** to a **2‑partition** topic and measures how lo
 
 ## 1. Prerequisites
 
-- Java **17** (or compatible)
+- Java **17+** (or compatible)
 - Maven **3.x**
 - A running **Confluent Platform / Kafka** cluster with:
     - Topic creation rights
@@ -36,8 +36,8 @@ Main classes:
 - `DemoConfig` – shared constants (bootstrap server, topic, headers, record count).
 - `HeaderUtil` – helper to read START / END / DATA headers from records.
 - `DemoProducer` – produces n records with START and END markers.
-- `ClassicScenario` – two **classic consumers** in the same consumer group.
-- `QueueScenario` – eight **KafkaShareConsumer** instances in the same **share group**.
+- `ClassicScenario` – **classic consumers** in the same consumer group.
+- `QueueScenario` – **KafkaShareConsumer** instances in the same **share group**.
 - `CompareResults` – reads the summary logs and reports which scenario was faster.
 
 The JAR is built as a **fat JAR** using the Maven Shade plugin.
